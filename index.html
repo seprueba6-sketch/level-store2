@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LEVEL STORE 💎</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{--bg:#0a0a0a;--neon:#00ff88;--card:#111;--muted:#888}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--neon);font-family:Arial,Helvetica,sans-serif}
+.header{display:flex;align-items:center;gap:12px;padding:16px 20px}
+.logo-small{width:56px;height:56px;border-radius:8px;object-fit:cover;box-shadow:0 0 10px rgba(0,255,136,0.12)}
+.title{font-weight:700;font-size:18px}
+.container{max-width:980px;margin:18px auto;padding:10px}
+.hero{text-align:center;padding:18px;margin-bottom:6px}
+.hero h1{margin:6px 0;font-size:24px}
+.hero p{color:var(--muted);margin:6px 0 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:10px}
+.card{background:var(--card);border:2px solid rgba(0,255,136,0.08);padding:14px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+.card h3{margin:6px 0;font-size:18px}
+.price{color:var(--neon);font-weight:700;margin:8px 0}
+.btn{display:inline-block;background:#25D366;color:#000;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+.footer{padding:20px;text-align:center;color:var(--muted);font-size:14px;margin-top:24px}
+.contact{margin-top:12px}
+@media(max-width:480px){.title{font-size:16px}.hero h1{font-size:20px}}
+.header,.container,.hero,.grid,.card,.footer{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<header class="header">
+  <img src="logo.png" alt="LEVEL STORE" class="logo-small">
+  <div class="title">LEVEL STORE</div>
+</header>
+<main class="container">
+  <section class="hero">
+    <h1>LEVEL STORE 💎</h1>
+    <p>Venta oficial de diamantes Free Fire — rápido, seguro y confiable.</p>
+  </section>
+
+  <section class="grid"></section>
+
+  <section class="contact">
+    <a class="btn" id="contactBtn">📱 Contactar por WhatsApp</a>
+  </section>
+
+  <footer class="footer">
+    Síguenos en <a href="https://www.tiktok.com/@l3veling_" style="color:var(--neon);text-decoration:none;">TikTok (@l3veling_)</a><br>
+    © 2025 LEVEL STORE
+  </footer>
+</main>
+
+<script>
+// =======================
+// CONFIGURACIÓN CENTRAL
+// =======================
+const config = {
+  numeroWhatsApp: "51912345678", // Cambia tu número aquí
+  mensajeGeneral: "Hola, me interesa el paquete de diamantes", // Mensaje del botón de contacto
+  productos: [
+    {nombre:"342 Diamantes", precio:"S/8.50"},
+    {nombre:"572 Diamantes", precio:"S/14.50"},
+    {nombre:"1166 Diamantes", precio:"S/29.00"},
+    {nombre:"2398 Diamantes", precio:"S/53.50"},
+    {nombre:"6160 Diamantes", precio:"S/115.00"}
+  ]
+};
+
+// =======================
+// GENERAR PRODUCTOS
+// =======================
+const grid = document.querySelector('.grid');
+config.productos.forEach(prod => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  const mensajeCompra = encodeURIComponent(`Hola, me interesa el paquete de ${prod.nombre}`);
+  card.innerHTML = `
+    <h3>${prod.nombre}</h3>
+    <div class="price">${prod.precio}</div>
+    <a class="btn" href="https://wa.me/${config.numeroWhatsApp}?text=${mensajeCompra}" target="_blank">Comprar 💬</a>
+  `;
+  grid.appendChild(card);
+});
+
+// =======================
+// BOTÓN DE CONTACTO GENERAL
+// =======================
+const contactBtn = document.getElementById('contactBtn');
+contactBtn.href = `https://wa.me/${config.numeroWhatsApp}?text=${encodeURIComponent(config.mensajeGeneral)}`;
+contactBtn.target = "_blank";
+
+// =======================
+// PARTICLE BACKGROUND
+// =======================
+const canvas = document.createElement('canvas');
+canvas.style.position='fixed';
+canvas.style.left=0; canvas.style.top=0;
+canvas.style.width='100%'; canvas.style.height='100%';
+canvas.style.zIndex=0; canvas.style.pointerEvents='none';
+document.body.appendChild(canvas);
+const ctx = canvas.getContext('2d');
+function resize(){canvas.width=innerWidth; canvas.height=innerHeight;}
+addEventListener('resize', resize); resize();
+let particles=[];
+for(let i=0;i<80;i++){particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:1+Math.random()*3,vx:(Math.random()-0.5)*0.6,vy:(Math.random()-0.5)*0.6})}
+function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let p of particles){
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=canvas.width; if(p.x>canvas.width)p.x=0;
+    if(p.y<0)p.y=canvas.height; if(p.y>canvas.height)p.y=0;
+    ctx.beginPath();
+    ctx.fillStyle='rgba(0,255,136,0.08)';
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+  }
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>
